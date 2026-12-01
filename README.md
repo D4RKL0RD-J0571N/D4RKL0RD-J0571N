@@ -14,159 +14,103 @@
 
 ---
 
-## Engineering Snapshot & Verified KPIs
+## Value Proposition
 
-<div align="center">
-  <img src="assets/kpi-matrix.png" alt="Verified Engineering KPIs — 385+ Automated Tests, 5 Versioned Releases, 3 Hosted Deployments, 3 Core Runtimes" width="100%" />
-</div>
+I build business and desktop software that turns complex operational workflows—inventory reconciliation, workbook validation, localization pipelines, and LLM policy enforcement—into deterministic, testable tools.
 
-<br />
+My software work is grounded in day-to-day enterprise inventory operations as an **Inventory Analyst** at Tiendas Ekono (working with SAP S/4HANA and Embedded EWM), paired with independent full-stack and desktop engineering in **TypeScript/React**, **C#/.NET 9**, and **Python/FastAPI**.
 
-Software engineer combining full-stack and desktop engineering (`TypeScript`, `React`, `C# / .NET 9`, `Python / FastAPI`) with current enterprise inventory operations (`Inventory Analyst` at Tiendas Ekono, working daily in SAP S/4HANA and Embedded EWM). I build deterministic operational systems, clean-room binary and OpenXML document processors, and guardrail-enforced AI applications backed by automated verification.
-
-> **Scope Note:** All supply-chain and ERP projects in this account are independent open-source systems built on synthetic or anonymized demonstration datasets to model general workflows. None are employer-deployed systems or contain proprietary company data.
+> **Disclosure:** All supply-chain and ERP projects in this account are independent open-source applications built on synthetic or anonymized demonstration datasets to model general workflows. None are employer-deployed systems or contain proprietary company data.
 
 ---
 
-## Architecture & Domain Topology
+## Flagship Projects
 
-```mermaid
-flowchart LR
-    subgraph OPS["Operations & ERP Automation"]
-        CD["ClearDock (v1.0.0)\n.NET 9 WPF · React 19 · CLI\n203 xUnit + 55 pytest"]
-        OF["OpsFlow 360 (v1.0.0)\n6-Stage SAP/EWM Control Tower\nReact 19 · ExcelJS · PWA"]
-        RD["RADAR Audit & Ledger (v1.0.0)\nMulti-Year PO Chain & NC Engine\n22 Unit Tests · Portable HTML"]
-        FL["Fulcrum\nDiscrete-Event Sim Monorepo\nNext.js 14 · .NET 9 · Supabase RLS"]
-    end
-
-    subgraph SYS["Desktop & Full-Stack Systems"]
-        MLW["Mod Localization Workbench (v0.4.0)\n.NET 9 Binary/Audio · SQLite WAL\nReact 18 Dockview · 14-Tool MCP · 40 xUnit"]
-        LMG["La Mente del Guerrero (v1.0.0)\nAcademy · LMS · ONVO Commerce\nReact 19 · Express · 52 Tests"]
-        NV["NebulaView\nBilingual Media Discovery\nNext.js 14 · Redis · Supabase"]
-    end
-
-    subgraph AI["Applied AI & Guardrails"]
-        LUM["Lumina Compliance Engine\nL1/L2/L3 Isolation · PII Redaction\nVercel · Deno Edge · FastAPI"]
-        CRM["Enterprise AI CRM\nSecurity Sentinel · WebSocket HITL\nFastAPI · SQLAlchemy · Prometheus"]
-        VLT["The Vault\nTree-sitter AST · Qdrant · Ollama\nFastAPI · Tauri v2 · 98% pytest Cov."]
-    end
-
-    SAP["Operational Exposure\nSAP S/4HANA & EWM\nPO 43 · Inv 41 · Mov 101/641"] -.->|"Informs deterministic domain rules\n(synthetic demo datasets)"| OPS
-
-    classDef domain fill:#111722,stroke:#30363d,color:#f0f6fc;
-    classDef erp fill:#0d1117,stroke:#58a6ff,color:#c9d1d9;
-    class CD,OF,RD,FL,MLW,LMG,NV,LUM,CRM,VLT domain;
-    class SAP erp;
-```
-
----
-
-## Visual Showcase — Flagship Systems
+### 1. [ClearDock — Three-Way Inventory Reconciliation Suite](https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation) · [`v1.0.0`](https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation/releases/tag/v1.0.0)
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="46%" valign="top">
       <a href="https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation">
-        <img src="assets/screenshots/cleardock-semaforo.png" alt="ClearDock — 3-Way Inventory Reconciliation Status Matrix" width="100%" />
+        <img src="assets/screenshots/cleardock-semaforo.png" alt="ClearDock 3-Way Reconciliation Matrix" width="100%" />
       </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation">ClearDock — 3-Way Inventory Reconciliation</a></strong> &nbsp;|&nbsp; <a href="https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation/releases/tag/v1.0.0"><code>v1.0.0</code></a><br />
-        <sub>.NET 9 WPF + React 19 + Python CLI parity reconciling PO 43, invoice 41, and dock QC. Cardinal Discrepancy accounting, Largest-Remainder BOM splitting, blind-receiving NCR protection, and SHA-256 macro-safe <code>.xlsm</code> export (<strong>203 xUnit + 55 pytest + Web tests</strong>).</sub>
-      </p>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/opsflow-360">
-        <img src="assets/screenshots/opsflow-dashboard.png" alt="OpsFlow 360 — Logistics and SAP EWM Control Tower" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/opsflow-360">OpsFlow 360 — Logistics &amp; SAP EWM Control Tower</a></strong> &nbsp;|&nbsp; <a href="https://github.com/D4RKL0RD-J0571N/opsflow-360/releases/tag/v1.0.0"><code>v1.0.0</code></a><br />
-        <sub>Offline React 19 / TypeScript PWA and single-file HTML bundle tracking containers across 6 stages (Customs/DUA, SAP EWM <code>VL31N</code>/<code>HU</code>, Blind Putaway, QC, <code>Mov 101</code>, <code>Mov 641</code>) with Radar split-shipment matching, hygiene diagnostics, and 3-tab ExcelJS reports.</sub>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/radar-audit-ledger">
-        <img src="assets/screenshots/radar-dashboard.png" alt="RADAR Audit and Ledger — Import Financial Reconciliation" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/radar-audit-ledger">RADAR Audit &amp; Ledger — PO Chain &amp; NC Audit</a></strong> &nbsp;|&nbsp; <a href="https://github.com/D4RKL0RD-J0571N/radar-audit-ledger/releases/tag/v1.0.0"><code>v1.0.0</code></a><br />
-        <sub>Framework-independent TypeScript financial audit engine (<strong>22 unit tests</strong>) parsing multi-year RADAR formats (A, B, C), repairing 1900 Excel date serial corruption in CBM columns, tracing cross-container PO rollovers, and auditing Ordered vs. Invoiced vs. Physical vs. Credit Notes.</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/mod-localization-workbench">
-        <img src="assets/screenshots/mod-workbench-ide.png" alt="Mod Localization Workbench — Desktop Binary and HITL IDE" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/mod-localization-workbench">Mod Localization Workbench — Binary &amp; HITL IDE</a></strong> &nbsp;|&nbsp; <a href="https://github.com/D4RKL0RD-J0571N/mod-localization-workbench/releases/tag/v0.4.0"><code>v0.4.0</code></a><br />
-        <sub>Clean-room <code>.NET 9</code> binary/audio engine (<code>ESP</code>/<code>ESM</code>/<code>ESL</code> TLV passthrough, <code>.BSA</code>/LZ4, 3-tier <code>.PEX</code> allowlist, <code>.FUZ</code>/<code>.XWM</code> audio) paired with SQLite WAL + FTS5 + <code>HITL_GUARD</code> triggers, React 18 Dockview UI, and a 14-tool <code>stdio</code> MCP server (<strong>40 xUnit tests</strong>).</sub>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine">
-        <img src="assets/screenshots/lumina-architecture.png" alt="Lumina — Context-Aware AI Orchestration and Compliance Architecture" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine">Lumina — AI Compliance &amp; Orchestration Engine</a></strong> &nbsp;|&nbsp; <a href="https://lumina-engine-two.vercel.app">Live Demo</a><br />
-        <sub>Tripartite L1/L2/L3 prompt isolation preventing cross-domain bleed-through, deterministic policy guardrails, regex PII redaction, per-chunk SSE streaming validation, Supabase Deno Edge Functions, FastAPI parity backend, and Prometheus telemetry.</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero">
-        <img src="assets/screenshots/lmg-home.png" alt="La Mente del Guerrero — Digital Academy, LMS and Commerce Platform" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero">La Mente del Guerrero — Academy, LMS &amp; Commerce</a></strong> &nbsp;|&nbsp; <a href="https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero/releases/tag/v1.0.0"><code>v1.0.0</code></a><br />
-        <sub>Modular full-stack platform in React 19, TypeScript, Express, and Supabase PostgreSQL RLS unifying a 21-day diary, Basic/PRO LMS tracks, Zoom mentorship scheduling, Student CRM, and ONVO commerce with 4-tier RBAC and HMAC-SHA256 webhooks (<strong>52 passing tests</strong>).</sub>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/Fulcrum">
-        <img src="assets/screenshots/fulcrum-architecture.png" alt="Fulcrum — Discrete-Event Warehouse Simulation Architecture" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/Fulcrum">Fulcrum — Discrete-Event Warehouse Optimization</a></strong><br />
-        <sub>Multi-tier distribution center monorepo pairing Next.js 14 and TypeScript (<code>@fulcrum/sim-engine</code>) with a <code>.NET 9</code> simulation worker (<code>Fulcrum.SimWorker</code>) verified by golden-file parity tests, PCG-32 seeded clocks, and Supabase RLS ledgers.</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator">
-        <img src="assets/screenshots/crm-hitl-architecture.png" alt="Enterprise AI CRM — Human-in-the-Loop WhatsApp Orchestrator Architecture" width="100%" />
-      </a>
-      <p>
-        <strong><a href="https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator">Enterprise AI CRM</a></strong> &amp; <strong><a href="https://github.com/D4RKL0RD-J0571N/the-vault">The Vault</a></strong><br />
-        <sub>FastAPI + WebSocket WhatsApp HITL orchestrator with Security Sentinel pre-scan and Prometheus metrics, alongside an offline Tree-sitter + Qdrant + Ollama code archaeology backend achieving <strong>98% pytest coverage</strong>.</sub>
-      </p>
+    <td width="54%" valign="top">
+      <p><strong>Problem Solved:</strong> Eliminates manual spreadsheet cross-checking across Purchase Orders (<code>PO 43</code>), customs invoices (<code>41</code>), and dock Quality Control—preventing shortage/overage cancellation across SKUs, BOM curve rounding drift, premature vendor claims during blind receiving, and macro corruption when writing <code>.xlsm</code> closures.</p>
+      <p><strong>Architecture:</strong> Shared deterministic domain logic across three offline runtimes: <code>.NET 9</code> WPF desktop (<code>Acr.Core</code> zero-I/O domain + OpenXML infrastructure), React 19 / TypeScript web app (<code>SheetJS</code> + <code>JSZip</code>), and Python CLI.</p>
+      <p><strong>What Was Tested:</strong> <code>203</code> xUnit tests (<code>.NET 9</code> core, OpenXML pipelines, edge-case hardening), <code>55</code> Python <code>pytest</code> unit tests (<code>3</code> local-corpus tests skip cleanly in CI), and deterministic Node tests for the Web engine via GitHub Actions CI.</p>
+      <p><strong>Measured Results:</strong> Cross-edition numerical parity confirmed on synthetic container fixtures (<code>IMP-901</code>, <code>IMP-909</code>, <code>IMP-184</code>); <code>xl/vbaProject.bin</code> macro binary preserved identically pre/post export via SHA-256 checksums; reproducible <code>v1.0.0</code> Web and Windows x64 release archives published with <code>SHA256SUMS.txt</code>.</p>
+      <p><strong>Remaining Limitations:</strong> Supports <code>.xlsx</code>/<code>.xlsm</code> workbooks only (no legacy <code>.xls</code> or PDF ingestion); uses offline Excel and clipboard imports rather than live SAP RFC/OData connections; desktop build targets Windows x64 with unsigned binaries; automated matching covers Phase 1 Receiving Closure while <code>Mov 641</code> dispatch schemas remain unimplemented.</p>
     </td>
   </tr>
 </table>
 
 ---
 
-## Verification, CI & Engineering Standards
+### 2. [Mod Localization Workbench — Desktop Binary Engine & HITL IDE](https://github.com/D4RKL0RD-J0571N/mod-localization-workbench) · [`v0.4.0`](https://github.com/D4RKL0RD-J0571N/mod-localization-workbench/releases/tag/v0.4.0)
 
-| Repository | Primary Runtime | Automated Verification | Release / Deployment |
-|---|---|---|---|
-| [cleardock-3way-reconciliation](https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation) | `C# .NET 9` · `React 19` · `Python` | `203` xUnit + `55` pytest + Web core tests | GitHub Actions CI + `v1.0.0` (`SHA256SUMS.txt`) |
-| [la-mente-del-guerrero](https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero) | `React 19` · `Express` · `Supabase` | `52` unit & E2E integration tests | GitHub Actions CI + `v1.0.0` |
-| [mod-localization-workbench](https://github.com/D4RKL0RD-J0571N/mod-localization-workbench) | `C# .NET 9` · `React 18` · `SQLite` | `40` deterministic xUnit tests | Release `v0.4.0` (Windows x64 portable + `.sha256`) |
-| [radar-audit-ledger](https://github.com/D4RKL0RD-J0571N/radar-audit-ledger) | `TypeScript` · `React 19` | `22` engine unit tests | GitHub Actions CI + `v1.0.0` (`SHA256SUMS.txt`) |
-| [opsflow-360](https://github.com/D4RKL0RD-J0571N/opsflow-360) | `TypeScript` · `React 19` · `PWA` | `tsc --noEmit` + Vite build verification | GitHub Actions CI + `v1.0.0` (`SHA256SUMS.txt`) |
-| [the-vault](https://github.com/D4RKL0RD-J0571N/the-vault) | `Python` · `FastAPI` · `Qdrant` | `98%` backend `pytest` coverage (Phase 1) | Local-first Docker / Tauri architecture |
-| [Lumina](https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine) | `TypeScript` · `Deno` · `FastAPI` | `6` backend `pytest` + `3` frontend suites | Live on [Vercel](https://lumina-engine-two.vercel.app) + Supabase Edge |
-| [Fulcrum](https://github.com/D4RKL0RD-J0571N/Fulcrum) | `Next.js 14` · `C# .NET 9` | Golden-file parity (`xUnit` + `Vitest` + `Playwright`) | Monorepo architecture |
-| [jostinlopez.github.io](https://github.com/D4RKL0RD-J0571N/jostinlopez.github.io) | `React 19` · `Vite` · `Tailwind` | `13` Vitest + ESLint + Ajv schema validation | Live on [Vercel](https://jostinlopez-github-io.vercel.app) |
+<table>
+  <tr>
+    <td width="46%" valign="top">
+      <a href="https://github.com/D4RKL0RD-J0571N/mod-localization-workbench">
+        <img src="assets/screenshots/mod-workbench-ide.png" alt="Mod Localization Workbench Desktop IDE" width="100%" />
+      </a>
+    </td>
+    <td width="54%" valign="top">
+      <p><strong>Problem Solved:</strong> Traditional Skyrim mod translators overwrite monolithic <code>.ESP</code> plugins, breaking load orders whenever mod authors release updates. This workbench generates zero-overwrite Dynamic String Distributor (<code>DSD</code>) packs, call-site-guarded <code>.PEX</code> patches, and SQLite-backed Human-in-the-Loop review with inline dialogue audio and book previews.</p>
+      <p><strong>Architecture:</strong> Single-file <code>.NET 9</code> host (<code>EntryPoint</code> CLI/MCP router + WebView2 container) integrating clean-room binary/audio codecs (<code>ESP</code>/<code>ESM</code>/<code>ESL</code> TLV, <code>.BSA</code>/LZ4, <code>.PEX</code>, Media Foundation <code>.FUZ</code>/<code>.XWM</code>), SQLite WAL + FTS5 with database-level <code>HITL_GUARD</code> triggers, a React 18 + Dockview + CodeMirror 6 UI, and a 14-tool <code>stdio</code> MCP server.</p>
+      <p><strong>What Was Tested:</strong> <code>40</code> deterministic xUnit tests covering binary TLV round-trips, 3-tier <code>.PEX</code> safety locks, <code>.locdict</code> <code>N1</code>–<code>N6</code> dictionary cascade matching, <code>.FUZ</code>/<code>.XWM</code> audio transcoding, MCP <code>stdio</code> tools, and live WAL queue behavior, plus automated Windows x64 release builds (<code>v0.1.0</code>–<code>v0.4.0</code>).</p>
+      <p><strong>Measured Results:</strong> Bit-for-bit passthrough verified on untouched <code>.ESP</code> records (identical pre/post SHA-256 digests) and reproducible self-contained Windows x64 executables packaged with <code>.sha256</code> verification files.</p>
+      <p><strong>Remaining Limitations:</strong> Windows 10/11 x64 + WebView2 only; ships Skyrim SE/AE subrecord rules first (other titles require declarative <code>configs/*.json</code> additions); in-app <code>.dds</code> texture localization is documented architecture (<code>planned-texture-translation.md</code>) and not yet implemented; executables are unsigned.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Core Technical Stack
+### 3. [Lumina — Context-Aware AI Orchestration & Guardrail Engine](https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine) · [Live Demo](https://lumina-engine-two.vercel.app)
 
-| Layer | Technologies |
+<table>
+  <tr>
+    <td width="46%" valign="top">
+      <a href="https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine">
+        <img src="assets/screenshots/lumina-architecture.png" alt="Lumina Orchestration and Guardrail Architecture" width="100%" />
+      </a>
+    </td>
+    <td width="54%" valign="top">
+      <p><strong>Problem Solved:</strong> Brokers multi-tenant LLM requests while isolating configured business personas so context from one domain does not contaminate another, and intercepts policy violations and unredacted PII before responses stream to end users.</p>
+      <p><strong>Architecture:</strong> React + Vite frontend deployed on Vercel, Supabase Edge Functions (<code>Deno/TypeScript</code>) API gateway with FastAPI local development parity, L1/L2/L3 tripartite prompt hierarchy, deterministic compliance scanners, regex PII redaction, SSE streaming, and Prometheus telemetry.</p>
+      <p><strong>What Was Tested:</strong> <code>6</code> backend <code>pytest</code> suites and <code>3</code> frontend test suites covering L1/L2/L3 prompt isolation, deterministic policy matching (security, legal, medical, ad-policy), cross-domain bleed-through detection, and regex PII redaction.</p>
+      <p><strong>Measured Results:</strong> Live frontend deployed on Vercel wired to Supabase Edge Functions with unit-tested deterministic policy rejection and PII scrubbing across input and streamed output payloads.</p>
+      <p><strong>Remaining Limitations:</strong> Compliance scanning relies on deterministic keyword/pattern rules rather than semantic or adversarial classifiers; live LLM inference requires an active or tunneled LM Studio endpoint (falling back cleanly when unavailable); the public demo uses session/local metrics rather than full multi-tenant PostgreSQL persistence and OAuth authentication.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Technical Documentation & Full Repository Index
+
+Expand the sections below for system architecture diagrams, additional public repositories, technical stack details, and work history.
+
+<details>
+<summary><strong>1. Architecture Overview & Core Technical Stack</strong></summary>
+
+<br />
+
+```mermaid
+flowchart LR
+    ERP["Operational Exposure\nSAP S/4HANA & EWM\nPO 43 · Inv 41 · Mov 101/641"] -.->|"Informs independent tools\n(synthetic datasets)"| OPS["Operations & ERP Tooling\nClearDock · OpsFlow 360\nRADAR · Fulcrum"]
+    SYS["Desktop & Full-Stack Systems\nMod Workbench · La Mente del Guerrero\nNebulaView · Portfolio"]
+    AI["Applied AI & Guardrails\nLumina · Enterprise AI CRM\nThe Vault"]
+
+    classDef node fill:#111722,stroke:#30363d,color:#f0f6fc;
+    classDef ref fill:#0d1117,stroke:#58a6ff,color:#c9d1d9;
+    class OPS,SYS,AI node;
+    class ERP ref;
+```
+
+| Area | Technologies |
 |---|---|
 | **Languages** | TypeScript, C#, Python, JavaScript, SQL, HTML5, CSS3 |
 | **Frontend & Desktop** | React 19, Next.js 14, Vite, Tailwind CSS 4, WPF / MVVM (`.NET 9`), Dockview, CodeMirror 6, Tauri v2, Workbox PWA |
@@ -175,19 +119,35 @@ flowchart LR
 | **Applied AI & Tooling** | Ollama, LM Studio, MCP (`stdio`), deterministic compliance guardrails, regex PII redaction, HITL queues, Qdrant, Tree-sitter AST |
 | **Testing & Delivery** | xUnit, pytest, Vitest, Node.js native test runner, Playwright, GitHub Actions CI |
 
----
-
-## Experience & Credentials
+</details>
 
 <details>
-<summary><strong>Work History, Education & Languages</strong></summary>
+<summary><strong>2. Additional Public Repositories (Operations, AI & Full-Stack)</strong></summary>
 
 <br />
 
-- **Inventory Analyst — Tiendas Ekono** (San José, Costa Rica · Sep 2026 – Present; promoted Oct 2026 after starting as E-commerce Order Picker Sep – Oct 2026): Manage import container receiving controls, `PO 43` and nationalization invoice `41` tracking, Handling Unit verification, DUA workflows, daily SAP S/4HANA & Embedded EWM operations (`SAP GUI 7.00`, `ME80FN`, `SE16N`, `MB51`, `101`/`641`), operational reconciliations, and supplier credit notes (`NCR`).
-- **Customer Support & Technical Advisor — ExtremeTech** (Heredia, Costa Rica · Nov 2023 – Jun 2025): Diagnosed Windows hardware, software, networking, and VoIP (`MicroSIP`) connectivity incidents via structured root-cause analysis; authored troubleshooting guides for the company's first dedicated support division and mentored incoming agents.
-- **AI / Computer Vision Data Annotation Contractor — Confidential Client** (Remote · 2023): Produced and audited pixel segmentation masks, object classifications, bounding labels, and multi-frame tracking annotations across autonomous and robotic perception video datasets.
-- **Prior Operations Roles — Caccio's Rock Bar-Restaurant (Jan 2022 – Nov 2023) & Almacenes SIMAN (Jan 2018 – Dec 2020):** Progressed to bar operations lead documenting inventory/cash procedures; previously supported high-volume retail logistics and inventory handling.
+| Repository | Problem & Architecture | Verification & Scope |
+|---|---|---|
+| **[OpsFlow 360](https://github.com/D4RKL0RD-J0571N/opsflow-360)** | 6-stage import container control tower (Customs/DUA, SAP EWM `VL31N`/`HU`, Blind Putaway, QC, `Mov 101`/`641`) with Radar split-shipment matching, data hygiene alerts, 3-tab ExcelJS exports, and optional Google Sheets sync (`React 19`, `TypeScript`, `PWA`). | Release `v1.0.0` (PWA + single-file HTML) · `tsc --noEmit` + Vite CI · Synthetic demo data |
+| **[RADAR Audit & Ledger](https://github.com/D4RKL0RD-J0571N/radar-audit-ledger)** | Framework-independent TypeScript financial audit engine parsing multi-year RADAR formats (A, B, C), repairing 1900 Excel date serial corruption in CBM columns, tracing PO chains, and reconciling OC, invoiced, physical, and Credit Notes. | Release `v1.0.0` · `22` engine unit tests · GitHub Actions CI · Synthetic demo data |
+| **[Fulcrum](https://github.com/D4RKL0RD-J0571N/Fulcrum)** | Discrete-event warehouse simulation monorepo pairing a Next.js 14 control tower and TypeScript engine (`@fulcrum/sim-engine`) with a `.NET 9` simulation worker (`Fulcrum.SimWorker`) and Supabase PostgreSQL RLS. | Golden-file parity tests (`xUnit` + `Vitest` + `Playwright` specs) |
+| **[La Mente del Guerrero](https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero)** | Modular digital academy, 21-day diary, PNL Basic/PRO LMS, Zoom mentorship scheduler, Student CRM, and ONVO commerce engine with 4-tier RBAC, IDOR guards, and HMAC-SHA256 webhooks (`React 19`, `Express`, `Supabase RLS`). | Release `v1.0.0` · `52` unit & E2E integration tests · GitHub Actions CI |
+| **[Enterprise AI CRM](https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator)** | FastAPI webhook and WebSocket WhatsApp CRM with Security Sentinel pre-scan, confidence gating, real-time operator Approve/Edit/Reject queue, SQLAlchemy `SecurityAudit` logging, Docker, and Prometheus `/metrics`. | Dockerized stack · `pytest` & `Playwright` specs |
+| **[The Vault](https://github.com/D4RKL0RD-J0571N/the-vault)** | Local-first code archaeology tool combining Tree-sitter AST symbol extraction, content-hash incremental indexing, SQLite + Qdrant vector search, local Ollama (`Qwen2.5-Coder`) documentation, FastAPI, and Tauri v2. | Phase 1 backend scanner/parser · `98%` `pytest` coverage |
+| **[NebulaView](https://github.com/D4RKL0RD-J0571N/nebula-view)** | Bilingual (`EN` / `ES-419`) media discovery app built on Next.js 14, TypeScript, TMDB metadata, TanStack Query, Upstash Redis, and Supabase persistence. | [Live Demo](https://nebula-view.vercel.app) |
+| **[jostinlopez.github.io](https://github.com/D4RKL0RD-J0571N/jostinlopez.github.io)** | Personal portfolio (`React 19`, `Vite`, `Tailwind`, `i18next` EN/ES) featuring local screenshots, dual-track PDF CVs, and schema-validated JSON content. | [Live Site](https://jostinlopez-github-io.vercel.app) · `13` Vitest tests + ESLint + Ajv CI |
+
+</details>
+
+<details>
+<summary><strong>3. Work History, Education & Languages</strong></summary>
+
+<br />
+
+- **Inventory Analyst — Tiendas Ekono** (San José, Costa Rica · Sep 2026 – Present; promoted Oct 2026 after starting as E-commerce Order Picker Sep – Oct 2026): Import container receiving controls, `PO 43` and nationalization invoice `41` tracking, Handling Unit verification, DUA workflows, daily SAP S/4HANA & Embedded EWM operations (`SAP GUI 7.00`, `ME80FN`, `SE16N`, `MB51`, `101`/`641`), operational reconciliations, and supplier credit notes (`NCR`).
+- **Customer Support & Technical Advisor — ExtremeTech** (Heredia, Costa Rica · Nov 2023 – Jun 2025): Structured root-cause diagnostics for Windows hardware, software, networking, and VoIP (`MicroSIP`); authored internal troubleshooting guides for the company's first dedicated support division and mentored incoming agents.
+- **AI / Computer Vision Data Annotation Contractor — Confidential Client** (Remote · 2023): Pixel segmentation masks, object classification, bounding labels, and multi-frame tracking audits on autonomous and robotic perception datasets.
+- **Prior Operations Roles — Caccio's Rock Bar-Restaurant (Jan 2022 – Nov 2023) & Almacenes SIMAN (Jan 2018 – Dec 2020):** Progressed to bar operations lead documenting inventory and cash procedures; earlier supported retail logistics and inventory handling.
 - **Education & Coursework:** Computer Systems Engineering coursework, paused (Universidad Fidélitas — no completed degree); Animation & Visual Design coursework, incomplete (Universidad LCI Veritas); CCNAv7: Introduction to Networks coursework (Cisco Networking Academy).
 - **Languages:** Spanish (Native) · English (C1 Reading, Writing, and Listening; Basic/Developing Spoken — proficient in technical documentation and written/async collaboration).
 
