@@ -14,9 +14,21 @@
 
 ---
 
-## Value Proposition
+## About
 
-I build business and desktop software that turns complex operational workflows—inventory reconciliation, workbook validation, localization pipelines, and LLM policy enforcement—into deterministic, testable tools.
+**Software developer (full-stack, .NET & TypeScript)** in San José, Costa Rica, open to junior/associate full-stack, backend, desktop and applied-AI roles (remote or hybrid). I build business and desktop software that turns complex workflows—inventory reconciliation, workbook validation, localization pipelines, and LLM policy enforcement—into deterministic, testable tools.
+
+### Flagship projects at a glance
+
+| Project | What it is | Stack | Status | Evidence |
+|---|---|---|---|---|
+| [Mod Localization Workbench](https://github.com/D4RKL0RD-J0571N/mod-localization-workbench) | Local-first desktop IDE for Skyrim mod localization; binary codecs, SQLite HITL guard, MCP server | C# .NET 9, React, SQLite | Released `v0.4.0` (Windows x64, unsigned) | 40 xUnit tests, CI, 4 releases |
+| [ClearDock](https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation) | Offline 3-way reconciliation (PO / invoice / dock QC) across Web, WPF and CLI | C#, React 19, Python | Released `v1.0.0` (synthetic data) | xUnit + pytest + web tests, CI |
+| [Lumina](https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine) · [demo](https://lumina-engine-two.vercel.app) | LLM broker with layered prompts, rule-based guardrails and PII redaction | TypeScript, FastAPI, Supabase Edge | Working prototype; rule-based (not semantic) scanning | pytest + frontend tests, CI |
+| [La Mente del Guerrero](https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero) | Full-stack academy/commerce platform with RBAC, webhooks, scheduling | React 19, Express, Supabase | Released `v1.0.0` | 52 tests claimed in README, CI |
+| [Signal Breacher](https://github.com/D4RKL0RD-J0571N/signal-breacher) | WebGL2 arcade roguelite with Android build | TypeScript, React 19, WebGL2 | Released `v2.6.0` | 38 `node:test` specs, CI |
+
+All supply-chain/ERP projects are independent, built on synthetic or anonymized data, and are not employer systems.
 
 My software work is grounded in day-to-day enterprise inventory operations as an **Inventory Analyst** at Tiendas Ekono (working with SAP S/4HANA and Embedded EWM), paired with independent full-stack and desktop engineering in **TypeScript/React**, **C#/.NET 9**, and **Python/FastAPI**.
 
@@ -36,11 +48,11 @@ My software work is grounded in day-to-day enterprise inventory operations as an
       </a>
     </td>
     <td width="54%" valign="top">
-      <p><strong>Problem Solved:</strong> Eliminates manual spreadsheet cross-checking across Purchase Orders (<code>PO 43</code>), customs invoices (<code>41</code>), and dock Quality Control—preventing shortage/overage cancellation across SKUs, BOM curve rounding drift, premature vendor claims during blind receiving, and macro corruption when writing <code>.xlsm</code> closures.</p>
-      <p><strong>Architecture:</strong> Shared deterministic domain logic across three offline runtimes: <code>.NET 9</code> WPF desktop (<code>Acr.Core</code> zero-I/O domain + OpenXML infrastructure), React 19 / TypeScript web app (<code>SheetJS</code> + <code>JSZip</code>), and Python CLI.</p>
+      <p><strong>Problem Solved:</strong> Eliminates manual row-by-row spreadsheet cross-checking across Purchase Orders (<code>PO 43</code>), customs invoices (<code>41</code>), and dock Quality Control—replaces legacy <code>500</code>-row limits with streaming OpenXML reads tested past <code>600+</code> rows and catches <code>Cardinal Discrepancy</code> offsets, <code>Revuelto</code> SKU swaps, <code>Layout #4</code> complement errors, <code>IMP-207</code> ID corruption, premature blind-receiving claims, SAP clipboard coercion (<code>1E2</code> / <code>$-50.00</code>), and <code>.xlsm</code> VBA corruption.</p>
+      <p><strong>Architecture:</strong> Shared deterministic domain logic across three offline runtimes: <code>.NET 9</code> WPF desktop (<code>net9.0</code> on SDK <code>9.0.312</code>; <code>.NET 10 LTS</code> retargeting planned), React 19 / TypeScript web app (<code>SheetJS</code> + <code>JSZip</code>), and Python CLI.</p>
       <p><strong>What Was Tested:</strong> <code>203</code> xUnit tests (<code>.NET 9</code> core, OpenXML pipelines, edge-case hardening), <code>55</code> Python <code>pytest</code> unit tests (<code>3</code> local-corpus tests skip cleanly in CI), and deterministic Node tests for the Web engine via GitHub Actions CI.</p>
-      <p><strong>Measured Results:</strong> Cross-edition numerical parity confirmed on synthetic container fixtures (<code>IMP-901</code>, <code>IMP-909</code>, <code>IMP-184</code>); <code>xl/vbaProject.bin</code> macro binary preserved identically pre/post export via SHA-256 checksums; reproducible <code>v1.0.0</code> Web and Windows x64 release archives published with <code>SHA256SUMS.txt</code>.</p>
-      <p><strong>Remaining Limitations:</strong> Supports <code>.xlsx</code>/<code>.xlsm</code> workbooks only (no legacy <code>.xls</code> or PDF ingestion); uses offline Excel and clipboard imports rather than live SAP RFC/OData connections; desktop build targets Windows x64 with unsigned binaries; automated matching covers Phase 1 Receiving Closure while <code>Mov 641</code> dispatch schemas remain unimplemented.</p>
+      <p><strong>Measured Results:</strong> Cross-edition numerical parity verified on synthetic container fixtures (<code>IMP-901</code>, <code>IMP-909</code>, <code>IMP-184</code>) past <code>600+</code> rows; exports consolidated <code>AS:AT</code>/<code>AW:AY</code> strips and macro-safe <code>.xlsm</code> with <code>xl/vbaProject.bin</code> SHA-256 parity; reproducible <code>v1.0.0</code> Web and Windows x64 archives published with <code>SHA256SUMS.txt</code>.</p>
+      <p><strong>Remaining Limitations:</strong> Supports <code>.xlsx</code>/<code>.xlsm</code> workbooks only (no legacy <code>.xls</code> or PDF ingestion); uses offline Excel and clipboard imports rather than live SAP RFC/OData connections; Windows x64 binaries are unsigned; built on synthetic datasets with no external company adoption or live deployment yet, and <code>Mov 641</code> dispatch schemas remain unimplemented.</p>
     </td>
   </tr>
 </table>
@@ -58,7 +70,7 @@ My software work is grounded in day-to-day enterprise inventory operations as an
     </td>
     <td width="54%" valign="top">
       <p><strong>Problem Solved:</strong> Traditional Skyrim mod translators overwrite monolithic <code>.ESP</code> plugins, breaking load orders whenever mod authors release updates. This workbench generates zero-overwrite Dynamic String Distributor (<code>DSD</code>) packs, call-site-guarded <code>.PEX</code> patches, and SQLite-backed Human-in-the-Loop review with inline dialogue audio and book previews.</p>
-      <p><strong>Architecture:</strong> Single-file <code>.NET 9</code> host (<code>EntryPoint</code> CLI/MCP router + WebView2 container) integrating clean-room binary/audio codecs (<code>ESP</code>/<code>ESM</code>/<code>ESL</code> TLV, <code>.BSA</code>/LZ4, <code>.PEX</code>, Media Foundation <code>.FUZ</code>/<code>.XWM</code>), SQLite WAL + FTS5 with database-level <code>HITL_GUARD</code> triggers, a React 18 + Dockview + CodeMirror 6 UI, and a 14-tool <code>stdio</code> MCP server.</p>
+      <p><strong>Architecture:</strong> Single-file <code>.NET 9</code> host (<code>net9.0-windows</code> on SDK <code>9.0.312</code>; <code>.NET 10 LTS</code> retargeting planned) integrating clean-room binary/audio codecs (<code>ESP</code>/<code>ESM</code>/<code>ESL</code> TLV, <code>.BSA</code>/LZ4, <code>.PEX</code>, Media Foundation <code>.FUZ</code>/<code>.XWM</code>), SQLite WAL + FTS5 with database-level <code>HITL_GUARD</code> triggers, a React 18 + Dockview + CodeMirror 6 UI, and a 14-tool <code>stdio</code> MCP server.</p>
       <p><strong>What Was Tested:</strong> <code>40</code> deterministic xUnit tests covering binary TLV round-trips, 3-tier <code>.PEX</code> safety locks, <code>.locdict</code> <code>N1</code>–<code>N6</code> dictionary cascade matching, <code>.FUZ</code>/<code>.XWM</code> audio transcoding, MCP <code>stdio</code> tools, and live WAL queue behavior, plus automated Windows x64 release builds (<code>v0.1.0</code>–<code>v0.4.0</code>).</p>
       <p><strong>Measured Results:</strong> Bit-for-bit passthrough verified on untouched <code>.ESP</code> records (identical pre/post SHA-256 digests) and reproducible self-contained Windows x64 executables packaged with <code>.sha256</code> verification files.</p>
       <p><strong>Remaining Limitations:</strong> Windows 10/11 x64 + WebView2 only; ships Skyrim SE/AE subrecord rules first (other titles require declarative <code>configs/*.json</code> additions); in-app <code>.dds</code> texture localization is documented architecture (<code>planned-texture-translation.md</code>) and not yet implemented; executables are unsigned.</p>
@@ -119,6 +131,8 @@ flowchart LR
 | **Applied AI & Tooling** | Ollama, LM Studio, MCP (`stdio`), deterministic compliance guardrails, regex PII redaction, HITL queues, Qdrant, Tree-sitter AST |
 | **Testing & Delivery** | xUnit, pytest, Vitest, Node.js native test runner, Playwright, GitHub Actions CI |
 
+> **Runtime Note:** Maintained `.NET` projects (`ClearDock`, `Mod Localization Workbench`, `Fulcrum`) currently target `net9.0` against the installed `.NET 9.0.312` SDK. Because `.NET 9` STS reached end-of-support in November 2026, migration to `.NET 10 LTS` is planned.
+
 </details>
 
 <details>
@@ -133,7 +147,7 @@ flowchart LR
 | **[Fulcrum](https://github.com/D4RKL0RD-J0571N/Fulcrum)** | Discrete-event warehouse simulation monorepo pairing a Next.js 14 control tower and TypeScript engine (`@fulcrum/sim-engine`) with a `.NET 9` simulation worker (`Fulcrum.SimWorker`) and Supabase PostgreSQL RLS. | Golden-file parity tests (`xUnit` + `Vitest` + `Playwright` specs) |
 | **[La Mente del Guerrero](https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero)** | Modular digital academy, 21-day diary, PNL Basic/PRO LMS, Zoom mentorship scheduler, Student CRM, and ONVO commerce engine with 4-tier RBAC, IDOR guards, and HMAC-SHA256 webhooks (`React 19`, `Express`, `Supabase RLS`). | Release `v1.0.0` · `52` unit & E2E integration tests · GitHub Actions CI |
 | **[Enterprise AI CRM](https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator)** | FastAPI webhook and WebSocket WhatsApp CRM with Security Sentinel pre-scan, confidence gating, real-time operator Approve/Edit/Reject queue, SQLAlchemy `SecurityAudit` logging, Docker, and Prometheus `/metrics`. | Dockerized stack · `pytest` & `Playwright` specs |
-| **[The Vault](https://github.com/D4RKL0RD-J0571N/the-vault)** | Local-first code archaeology tool combining Tree-sitter AST symbol extraction, content-hash incremental indexing, SQLite + Qdrant vector search, local Ollama (`Qwen2.5-Coder`) documentation, FastAPI, and Tauri v2. | Phase 1 backend scanner/parser · `98%` `pytest` coverage |
+| **[The Vault](https://github.com/D4RKL0RD-J0571N/the-vault)** | Local-first code archaeology tool combining Tree-sitter AST symbol extraction, content-hash incremental indexing, SQLite + Qdrant vector search, local Ollama (`Qwen2.5-Coder`) documentation, FastAPI, and Tauri v2. | Phase 1 backend scanner/parser only (UI not built) · `95%` `pytest` coverage (measured) |
 | **[NebulaView](https://github.com/D4RKL0RD-J0571N/nebula-view)** | Bilingual (`EN` / `ES-419`) media discovery app built on Next.js 14, TypeScript, TMDB metadata, TanStack Query, Upstash Redis, and Supabase persistence. | [Live Demo](https://nebula-view.vercel.app) |
 | **[jostinlopez.github.io](https://github.com/D4RKL0RD-J0571N/jostinlopez.github.io)** | Personal portfolio (`React 19`, `Vite`, `Tailwind`, `i18next` EN/ES) featuring local screenshots, dual-track PDF CVs, and schema-validated JSON content. | [Live Site](https://jostinlopez-github-io.vercel.app) · `13` Vitest tests + ESLint + Ajv CI |
 
