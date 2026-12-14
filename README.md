@@ -14,9 +14,21 @@
 
 ---
 
-## Value Proposition
+## About
 
-I build business and desktop software that turns complex operational workflows—inventory reconciliation, workbook validation, localization pipelines, and LLM policy enforcement—into deterministic, testable tools.
+**Software developer (full-stack, .NET & TypeScript)** in San José, Costa Rica, open to junior/associate full-stack, backend, desktop and applied-AI roles (remote or hybrid). I build business and desktop software that turns complex workflows—inventory reconciliation, workbook validation, localization pipelines, and LLM policy enforcement—into deterministic, testable tools.
+
+### Flagship projects at a glance
+
+| Project | What it is | Stack | Status | Evidence |
+|---|---|---|---|---|
+| [Mod Localization Workbench](https://github.com/D4RKL0RD-J0571N/mod-localization-workbench) | Local-first desktop IDE for Skyrim mod localization; binary codecs, SQLite HITL guard, MCP server | C# .NET 9, React, SQLite | Released `v0.4.0` (Windows x64, unsigned) | 40 xUnit tests, CI, 4 releases |
+| [ClearDock](https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation) | Offline 3-way reconciliation (PO / invoice / dock QC) across Web, WPF and CLI | C#, React 19, Python | Released `v1.0.0` (synthetic data) | xUnit + pytest + web tests, CI |
+| [Lumina](https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine) · [demo](https://lumina-engine-two.vercel.app) | LLM broker with layered prompts, rule-based guardrails and PII redaction | TypeScript, FastAPI, Supabase Edge | Working prototype; rule-based (not semantic) scanning | pytest + frontend tests, CI |
+| [La Mente del Guerrero](https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero) | Full-stack academy/commerce platform with RBAC, webhooks, scheduling | React 19, Express, Supabase | Released `v1.0.0` | 52 tests claimed in README, CI |
+| [Signal Breacher](https://github.com/D4RKL0RD-J0571N/signal-breacher) | WebGL2 arcade roguelite with Android build | TypeScript, React 19, WebGL2 | Released `v2.6.0` | 38 `node:test` specs, CI |
+
+All supply-chain/ERP projects are independent, built on synthetic or anonymized data, and are not employer systems.
 
 My software work is grounded in day-to-day enterprise inventory operations as an **Inventory Analyst** at Tiendas Ekono (working with SAP S/4HANA and Embedded EWM), paired with independent full-stack and desktop engineering in **TypeScript/React**, **C#/.NET 9**, and **Python/FastAPI**.
 
@@ -135,7 +147,7 @@ flowchart LR
 | **[Fulcrum](https://github.com/D4RKL0RD-J0571N/Fulcrum)** | Discrete-event warehouse simulation monorepo pairing a Next.js 14 control tower and TypeScript engine (`@fulcrum/sim-engine`) with a `.NET 9` simulation worker (`Fulcrum.SimWorker`) and Supabase PostgreSQL RLS. | Golden-file parity tests (`xUnit` + `Vitest` + `Playwright` specs) |
 | **[La Mente del Guerrero](https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero)** | Modular digital academy, 21-day diary, PNL Basic/PRO LMS, Zoom mentorship scheduler, Student CRM, and ONVO commerce engine with 4-tier RBAC, IDOR guards, and HMAC-SHA256 webhooks (`React 19`, `Express`, `Supabase RLS`). | Release `v1.0.0` · `52` unit & E2E integration tests · GitHub Actions CI |
 | **[Enterprise AI CRM](https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator)** | FastAPI webhook and WebSocket WhatsApp CRM with Security Sentinel pre-scan, confidence gating, real-time operator Approve/Edit/Reject queue, SQLAlchemy `SecurityAudit` logging, Docker, and Prometheus `/metrics`. | Dockerized stack · `pytest` & `Playwright` specs |
-| **[The Vault](https://github.com/D4RKL0RD-J0571N/the-vault)** | Local-first code archaeology tool combining Tree-sitter AST symbol extraction, content-hash incremental indexing, SQLite + Qdrant vector search, local Ollama (`Qwen2.5-Coder`) documentation, FastAPI, and Tauri v2. | Phase 1 backend scanner/parser · `98%` `pytest` coverage |
+| **[The Vault](https://github.com/D4RKL0RD-J0571N/the-vault)** | Local-first code archaeology tool combining Tree-sitter AST symbol extraction, content-hash incremental indexing, SQLite + Qdrant vector search, local Ollama (`Qwen2.5-Coder`) documentation, FastAPI, and Tauri v2. | Phase 1 backend scanner/parser only (UI not built) · `95%` `pytest` coverage (measured) |
 | **[NebulaView](https://github.com/D4RKL0RD-J0571N/nebula-view)** | Bilingual (`EN` / `ES-419`) media discovery app built on Next.js 14, TypeScript, TMDB metadata, TanStack Query, Upstash Redis, and Supabase persistence. | [Live Demo](https://nebula-view.vercel.app) |
 | **[jostinlopez.github.io](https://github.com/D4RKL0RD-J0571N/jostinlopez.github.io)** | Personal portfolio (`React 19`, `Vite`, `Tailwind`, `i18next` EN/ES) featuring local screenshots, dual-track PDF CVs, and schema-validated JSON content. | [Live Site](https://jostinlopez-github-io.vercel.app) · `13` Vitest tests + ESLint + Ajv CI |
 
